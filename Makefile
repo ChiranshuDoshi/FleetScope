@@ -1,6 +1,10 @@
 BAZEL ?= $(shell command -v bazelisk || command -v bazel || echo npx --yes @bazel/bazelisk)
 PY ?= .venv/bin/python
 
+# macOS can flag files under .venv in ~/Documents as hidden, and Python then skips the
+# editable install's .pth file.
+export PYTHONPATH := $(CURDIR)
+
 .PHONY: setup native policy test demo airflow lint
 setup:
 	uv venv --python 3.12 .venv
