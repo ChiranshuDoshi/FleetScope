@@ -1,0 +1,32 @@
+{
+ "true_positives": 75,
+ "false_positives": 5,
+ "false_negatives": 20,
+ "precision": 0.9375,
+ "recall": 0.7895,
+ "joint_accuracy": 1.0,
+ "by_mode": {
+  "motor_overheat": {
+   "true_positives": 30,
+   "false_positives": 0,
+   "false_negatives": 0,
+   "precision": 1.0,
+   "recall": 1.0
+  },
+  "encoder_dropout": {
+   "true_positives": 29,
+   "false_positives": 5,
+   "false_negatives": 2,
+   "precision": 0.8529,
+   "recall": 0.9355
+  },
+  "controller_instability": {
+   "true_positives": 16,
+   "false_positives": 0,
+   "false_negatives": 18,
+   "precision": 1.0,
+   "recall": 0.4706
+  }
+ },
+ "runs": 160
+}

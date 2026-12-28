@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cpp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bazelisk test //cpp:all
+      - name: With address and undefined-behaviour sanitizers
+        run: bazelisk test --config=asan //cpp:all
+
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: make setup
+      - run: make native BAZEL=bazelisk
+      - run: make policy
+      - run: make lint
+      - run: .venv/bin/python -m pytest -q
