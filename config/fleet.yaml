@@ -1,5 +1,5 @@
 # Everything random is derived from `seed`; the same file gives the same fleet.
-seed: 20260
+seed: 20261
 robots: 10
 runs_per_robot: 24
 calibration_runs_per_robot: 8   # First runs of each robot; thresholds come from these only.
