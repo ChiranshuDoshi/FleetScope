@@ -1,7 +1,8 @@
 # Investigation: false encoder dropouts caused by clock skew
 
 **Symptom.** Without a clock check, 62 of 137 alarms on the 160 evaluation runs are
-false. 58 of the 62 come from 30 runs, and nearly all say *encoder dropout*.
+false. All 62 say *encoder dropout*, and 58 come from
+the 30 runs with a skewed clock.
 
 **One case.** R07-023 has no injected fault but reports three dropouts on the wrist.
 

@@ -25,8 +25,8 @@ Measured on 160 evaluation runs with 95 injected faults ([docs/results.json](doc
 - Thresholds are fitted on 80 separate calibration runs. The final fleet was generated
   with a new seed after the last change to the detector, and scored once.
 - Instability recall is low because fault severity is drawn evenly from 0.1 to 1.0 and
-  the servo stays stable in the lower half. Those faults leave almost nothing to detect.
-  They are still counted as misses.
+  the servo mostly stays stable in the lower half, which leaves almost nothing to detect.
+  Those faults still count: 15 of the 18 misses have a severity below 0.5.
 
 ## What is real and what is emulated
 
