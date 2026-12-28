@@ -1,0 +1,4 @@
+common --enable_bzlmod
+build --cxxopt=-std=c++17 --host_cxxopt=-std=c++17 --cxxopt=-Wall --cxxopt=-Wextra
+test --test_output=errors
+build:asan --copt=-fsanitize=address,undefined --linkopt=-fsanitize=address,undefined --copt=-g

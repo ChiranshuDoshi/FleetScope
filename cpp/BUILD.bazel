@@ -1,0 +1,42 @@
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
+
+cc_library(
+    name = "injectors",
+    srcs = ["src/injectors.cc"],
+    hdrs = ["include/fleetscope/injectors.h"],
+    includes = ["include"],
+)
+
+cc_library(
+    name = "c_api",
+    srcs = ["src/c_api.cc"],
+    hdrs = ["include/fleetscope/c_api.h"],
+    includes = ["include"],
+    deps = [":injectors"],
+    alwayslink = True,
+)
+
+# Loaded from Python through ctypes (see fleetscope/native.py).
+cc_binary(
+    name = "fleetscope_injectors",
+    linkshared = True,
+    deps = [":c_api"],
+)
+
+[cc_test(
+    name = name,
+    size = "small",
+    srcs = ["tests/%s.cc" % name],
+    deps = [
+        ":c_api",
+        ":injectors",
+        "@googletest//:gtest_main",
+    ],
+) for name in [
+    "overheat_test",
+    "encoder_dropout_test",
+    "instability_test",
+    "c_api_test",
+]]
